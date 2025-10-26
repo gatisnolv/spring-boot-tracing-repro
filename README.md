@@ -1,0 +1,1 @@
+# Reproduction of issue with Spring Boot 4.0.0-RC1
