@@ -2,9 +2,11 @@ package com.example.demo
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.slf4j.LoggerFactory.getLogger
+import org.springframework.core.PropagationContextElement
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
@@ -22,7 +24,7 @@ class DemoController() {
     @GetMapping
     suspend fun call(): Unit {
         log.info("No thread switch has happened yet, so no need for context propagation here")
-        coroutineScope {
+        withContext(PropagationContextElement(currentCoroutineContext())) {
             launch {
                 log.info("No dispatcher explicitly specified ${coroutineContext[CoroutineDispatcher]}")
             }
